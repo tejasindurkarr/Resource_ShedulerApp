@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Resource Scheduling Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f7fa;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .utilization {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        th {
+            background-color: #1976d2;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+
+        td {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .project {
+            margin-bottom: 20px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: #eeeeee;
+            margin-right: 5px;
+            font-size: 12px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #777;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>📺 Resource Scheduling & Capacity Dashboard</h1>
+
+<!-- Utilization Card -->
+<div class="card">
+    <h2>📊 Overall Utilization</h2>
+    <div class="utilization" th:text="${utilization}"></div>
+    <p>This represents the ratio of total worked hours to total available hours.</p>
+</div>
+
+<!-- Employee Table -->
+<div class="card">
+    <h2>👨‍💼 Employees</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Skill</th>
+            <th>Regular Hours</th>
+            <th>Overtime Hours</th>
+        </tr>
+        <tr th:each="emp : ${employees}">
+            <td th:text="${emp.id}"></td>
+            <td th:text="${emp.name}"></td>
+            <td>
+                <span class="badge" th:text="${emp.skill}"></span>
+            </td>
+            <td th:text="${emp.regularHours}"></td>
+            <td th:text="${emp.overtimeHours}"></td>
+        </tr>
+    </table>
+</div>
+
+<!-- Projects -->
+<div class="card">
+    <h2>📅 Projects & Assignments</h2>
+
+    <div class="project" th:each="project : ${projects}">
+        <h3>
+            Project <span th:text="${project.id}"></span>
+            (<span th:text="${project.startHour}"></span> -
+            <span th:text="${project.endHour}"></span>)
+        </h3>
+
+        <ul>
+            <li th:each="emp : ${project.assignedEmployees}">
+                <b th:text="${emp.name}"></b>
+                <span class="badge" th:text="${emp.skill}"></span>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<div class="footer">
+    © Resource Scheduling System – Spring MVC Demo
+</div>
+
+</body>
+</html>
